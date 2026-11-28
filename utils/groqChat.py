@@ -13,13 +13,13 @@ def groqChat(text, role="user"):
         messages=[
             {
                 "role": "system",
-                "content": "Siz foydali yordamchisiz. FAQAT <b>, <i>, <pre><code> formatlarini ishlating. Boshqa teglarni ishlatmang."
+                "content": "Siz foydali yordamchisiz. agar maxsus belgilar yubormoqchi bo'lsangiz FAQAT <b>, <i>, <pre><code> formatlarini ishlating. Boshqa teglarni ishlatmang."
             },
             {
                 "role": role,
                 "content": text
             }
         ],
-        model="llama-3.3-70b-versatile"
+        model="openai/gpt-oss-120b"
     )
     return chatCompletion.choices[0].message.content
