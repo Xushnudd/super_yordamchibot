@@ -20,6 +20,9 @@ dp.include_router(start.router)
 dp.include_router(aiChat.router)
 dp.include_router(pdfCreate.router)
 
+if __name__ == "__main__":
+    asyncio.run(dp.start_polling(bot))
+
 @app.post("/bots/super_yordamchibot/")
 async def webhook(request: Request):
     data = await request.json()
